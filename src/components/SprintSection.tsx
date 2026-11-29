@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { FounderNote, I3d, MentorsSoon, PlanTable, SprintCta, SprintWeeks } from "./OfferParts";
 import { PRICE } from "@/lib/plans";
-import PsiLive from "./PsiLive";
+import PsiPic from "./PsiPic";
 
 /** The paid program on the landing, after Duolingo's "Súper" pages: a deep indigo world with
  *  light beams and sparkles, an iridescent sticker Psi, a comparison with the Sprint column raised,
@@ -39,7 +39,7 @@ export default function SprintSection() {
         </div>
         <div className="sp-hero-art">
           <span className="sp-comet" aria-hidden="true" />
-          <div className="sp-psi"><PsiLive pose="siete" skin="iri" sticker uid="sprint" /></div>
+          <div className="sp-psi"><PsiPic pose="premium" /></div>
           {img3d("trophy", 84, "sp-f sp-f1")}
           {img3d("glowing-star", 58, "sp-f sp-f2")}
           {img3d("rocket", 70, "sp-f sp-f3")}

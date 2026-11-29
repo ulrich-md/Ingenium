@@ -4,7 +4,7 @@ import { EnergyLevels } from "@/components/Brand";
 import HeroSheet from "@/components/HeroSheet";
 import Icon from "@/components/Icon";
 import { IlloDiagnostic, IlloPlan, IlloTablet, IlloTimer, UNIT_ILLO } from "@/components/Illos";
-import PsiLive from "@/components/PsiLive";
+import PsiPic from "@/components/PsiPic";
 import Reveal from "@/components/Reveal";
 import SiteFooter from "@/components/SiteFooter";
 import SprintSection from "@/components/SprintSection";
@@ -50,7 +50,7 @@ export default function Home() {
       <div className="ld-hero-band">
       <section className="wrap ld-hero">
         <div className="ld-hero-art">
-          <PsiLive pose="hola" uid="hero" />
+          <PsiPic pose="saluda" priority />
           {/* stickers floating around Psi: the exam, its marks and the goal */}
           <span className="stk stk-m1" aria-hidden="true">M1 ✓</span>
           <span className="stk stk-n7" aria-hidden="true">n = 7</span>
@@ -90,7 +90,7 @@ export default function Home() {
             <h2>Escribes como en el examen</h2>
             <p>Hojas originales con el formato de la Prueba 2: pregunta, [marcas] y recuadro. En el iPad las resuelves a mano con el Apple Pencil; en la computadora, tecleando un paso por renglón.</p>
           </div>
-          <div className="zz-art"><PsiLive pose="ipad" uid="zz1" jumpOnTap={false} /><span className="zz-stk">Prueba 2 · [3 marcas]</span></div>
+          <div className="zz-art"><PsiPic pose="ipad" /><span className="zz-stk">Prueba 2 · [3 marcas]</span></div>
         </article>
 
         <article className="zz zz--b flip reveal">
@@ -108,7 +108,7 @@ export default function Home() {
             <h2>Un plan que empieza por lo más débil</h2>
             <p>Al terminar el diagnóstico recibes un plan de 12 semanas, unidad por unidad, ordenado por lo que más te cuesta. Así cada hora de estudio rinde más.</p>
           </div>
-          <div className="zz-art"><PsiLive pose="lee" uid="zz3" jumpOnTap={false} /><span className="zz-stk">Semana 1 · Unidad D</span></div>
+          <div className="zz-art"><PsiPic pose="lee" /><span className="zz-stk">Semana 1 · Unidad D</span></div>
         </article>
 
         <article className="zz zz--d flip reveal">
@@ -118,7 +118,7 @@ export default function Home() {
             <p>Hasta que lo mides, tu nivel está en superposición. El diagnóstico lo ubica en un nivel de energía del 1 al 7, y cada hoja que resuelves te acerca al siguiente salto.</p>
           </div>
           <div className="zz-art zz-levels">
-            <PsiLive pose="superposicion" uid="zz4" jumpOnTap={false} />
+            <PsiPic pose="racha" />
             <div className="zz-levels-card"><EnergyLevels grade={4} /></div>
           </div>
         </article>
@@ -232,7 +232,7 @@ export default function Home() {
               </details>
             ))}
           </div>
-          <div className="ld-faq-art"><PsiLive pose="cara" mood="duda" uid="faq" /></div>
+          <div className="ld-faq-art"><PsiPic pose="insiste" /></div>
         </div>
       </section>
 
@@ -241,7 +241,7 @@ export default function Home() {
         <h2>Empieza por saber en qué nivel estás</h2>
         <p>El diagnóstico es gratis, dura 15 minutos y te deja tu plan de 12 semanas.</p>
         <Link className="btn primary lg" href="/diagnostico">Haz el diagnóstico gratis</Link>
-        <div className="ld-final-art"><span className="ld-rays" aria-hidden="true" /><PsiLive pose="sube" uid="final" /></div>
+        <div className="ld-final-art"><span className="ld-rays" aria-hidden="true" /><PsiPic pose="celebra" /></div>
       </section>
 
       <SiteFooter />

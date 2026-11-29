@@ -4,7 +4,7 @@ import "../landing.css";
 import Icon from "@/components/Icon";
 import { Diffs, FounderNote, I3d, Levers, PlanTable, Problems, SprintCta, SprintWeeks } from "@/components/OfferParts";
 import { FREE_SHEETS_PER_WEEK, PRICE } from "@/lib/plans";
-import PsiLive from "@/components/PsiLive";
+import PsiPic from "@/components/PsiPic";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = { title: "Precios · Kwanta" };
@@ -50,7 +50,7 @@ export default function Precios() {
             <h1 id="pr-title">Elige cómo llegar <span className="pr-iri">al 7</span></h1>
             <p className="sp-lede">Empieza gratis con el diagnóstico. Cuando sepas tu nivel, elige el plan que te lleve a la meta.</p>
           </div>
-          <div className="pr-hero-art"><PsiLive pose="senala" skin="iri" sticker uid="precios" /></div>
+          <div className="pr-hero-art"><PsiPic pose="premium" priority /></div>
         </div>
 
         {/* 2 · the three plans, each with its stack */}

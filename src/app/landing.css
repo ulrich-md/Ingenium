@@ -450,3 +450,6 @@
 .sp-mentors p { color: var(--sp-text); max-width: 56ch; }
 @media (max-width: 720px) { .sp-mentors { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; } }
 .pr-price small b { font: inherit; color: #ffd36b; }
+.zz-levels .psi-pic { width: 82%; }
+.ld-faq-art .psi-pic { width: 100%; }
+.sp-psi .psi-pic { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35)); }
