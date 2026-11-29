@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Icon from "./Icon";
+import "./offer.css";
 import { FOUNDER_UNTIL, PLAN_ROWS, PLANS, PREVENTA_URL, PRICE, type Cell } from "@/lib/plans";
 import { DIFFS, LEVERS, PROBLEMS } from "@/lib/offer";
 
@@ -16,6 +18,39 @@ export const I3d = ({ name, size, className = "" }: { name: string; size: number
 export function SprintCta({ onPricing = false }: { onPricing?: boolean }) {
   if (PREVENTA_URL) return <a className="btn sp-btn lg" href={PREVENTA_URL} target="_blank" rel="noopener">Empieza tu Sprint</a>;
   return <Link className="btn sp-btn lg" href={onPricing ? "/diagnostico" : "/precios#sprint"}>{onPricing ? "Empieza gratis" : "Ver el Sprint al 7"}</Link>;
+}
+
+/** What the Sprint al 7 includes; "|pronto" marks what is not built yet. */
+export const SPRINT_STACK = [
+  "Hojas personalizadas sin límite (149 tipos)", "Simulacros de Prueba 2 con tiempo real", "Notas de clase y ejercicios de lo que viste",
+  `${PRICE.guaranteeDays} días para probarlo o te devolvemos el dinero`, "Tutor de IA junto a cada ejercicio|pronto",
+  "Corrección con IA de tu letra en el iPad|pronto", "Teoría A–E, Prueba 1 y videos|pronto",
+] as const;
+
+/** The Sprint al 7 card of /precios (iridescent edge, both ways to pay, what it includes), also on
+ *  the diagnostic's dashboard. `cta` is the button, which depends on the page. Styles: offer.css. */
+export function SprintCard({ cta, id }: { cta: ReactNode; id?: string }) {
+  return (
+    <article id={id} className="pr-card hot">
+      <span className="pr-flag">{PRICE.guaranteeDays} días de garantía</span>
+      <div className="pr-card-head">
+        <I3d name="trophy" size={52} />
+        <span className="pr-tag">El programa completo</span>
+      </div>
+      <h2>Sprint al 7</h2>
+      <div className="pr-billing">
+        <p className="pr-price"><b>{PRICE.monthly}</b><span className="pr-per">USD / mes</span><small>Cancelas cuando quieras</small></p>
+        <p className="pr-price pr-best"><span className="pr-best-tag">Mejor precio</span><s>{PRICE.exam}</s><b>{PRICE.founder}</b><span className="pr-per">USD hasta tu examen</span><small>Precio de fundador · pagas una vez</small></p>
+      </div>
+      <ul className="pr-stack">
+        {SPRINT_STACK.map((s) => {
+          const [text, soon] = s.split("|");
+          return <li key={s} className={soon ? "soon" : undefined}><Icon name="check" size={16} />{text}{soon && <span className="pr-soon">Pronto</span>}</li>;
+        })}
+      </ul>
+      {cta}
+    </article>
+  );
 }
 
 /** The founder price line: "$59 hasta tu examen" and, if set, until when. */

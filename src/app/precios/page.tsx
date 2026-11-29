@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "../landing.css";
 import Icon from "@/components/Icon";
-import { Diffs, FounderNote, I3d, Levers, PlanTable, Problems, SprintCta, SprintWeeks } from "@/components/OfferParts";
+import { Diffs, FounderNote, I3d, Levers, PlanTable, Problems, SprintCard, SprintCta, SprintWeeks } from "@/components/OfferParts";
 import { FREE_SHEETS_PER_WEEK, PRICE } from "@/lib/plans";
 import PsiPic from "@/components/PsiPic";
 import SiteFooter from "@/components/SiteFooter";
@@ -28,14 +28,29 @@ const CARDS = [
     stack: ["Diagnóstico con nota proyectada", "Tu plan de 12 semanas", `${FREE_SHEETS_PER_WEEK} hojas de práctica por semana`, "Pistas por pasos y corrección automática"],
   },
   {
-    key: "sprint", tag: "El programa completo", name: "Sprint al 7", img: "trophy",
-    stack: ["Hojas personalizadas sin límite (149 tipos)", "Simulacros de Prueba 2 con tiempo real", "Notas de clase y ejercicios de lo que viste", "14 días para probarlo o te devolvemos el dinero", "Tutor de IA junto a cada ejercicio|pronto", "Corrección con IA de tu letra en el iPad|pronto", "Teoría A–E, Prueba 1 y videos|pronto"],
-  },
-  {
     key: "mentores", tag: "Cuando crezcamos", name: "Mentores", img: "graduation-cap",
     stack: ["Todo el Sprint al 7", "Clases en vivo con alguien que sacó 7", "Simulacros corregidos sobre tu hoja"],
   },
 ] as const;
+
+/** Gratis and Mentores; the Sprint al 7 card is SprintCard (OfferParts), shared with the dashboard. */
+function PlanCard({ c }: { c: (typeof CARDS)[number] }) {
+  return (
+    <article className={`pr-card${c.key === "mentores" ? " later" : ""}`}>
+      <div className="pr-card-head">
+        <I3d name={c.img} size={52} />
+        <span className="pr-tag">{c.tag}</span>
+      </div>
+      <h2>{c.name}</h2>
+      {c.key === "gratis" ? <p className="pr-price"><b>$0</b><small>sin cuenta, sin tarjeta</small></p>
+        : <p className="pr-price"><b className="pr-soon-price">Próximamente</b><small>Te avisamos cuando abran</small></p>}
+      <ul className="pr-stack">
+        {c.stack.map((s) => <li key={s}><Icon name="check" size={16} />{s}</li>)}
+      </ul>
+      <Link className="btn pr-ghost lg" href="/diagnostico">{c.key === "gratis" ? "Empieza gratis" : "Avísame"}</Link>
+    </article>
+  );
+}
 
 export default function Precios() {
   return (
@@ -55,33 +70,9 @@ export default function Precios() {
 
         {/* 2 · the three plans, each with its stack */}
         <div className="wrap pr-cards">
-          {CARDS.map((c) => (
-            <article key={c.key} id={c.key === "sprint" ? "sprint" : undefined} className={`pr-card${c.key === "sprint" ? " hot" : ""}${c.key === "mentores" ? " later" : ""}`}>
-              {c.key === "sprint" && <span className="pr-flag">14 días de garantía</span>}
-              <div className="pr-card-head">
-                <I3d name={c.img} size={52} />
-                <span className="pr-tag">{c.tag}</span>
-              </div>
-              <h2>{c.name}</h2>
-              {c.key === "gratis" && <p className="pr-price"><b>$0</b><small>sin cuenta, sin tarjeta</small></p>}
-              {c.key === "sprint" && (
-                <div className="pr-billing">
-                  <p className="pr-price"><b>{PRICE.monthly}</b><span className="pr-per">USD / mes</span><small>Cancelas cuando quieras</small></p>
-                  <p className="pr-price pr-best"><span className="pr-best-tag">Mejor precio</span><s>{PRICE.exam}</s><b>{PRICE.founder}</b><span className="pr-per">USD hasta tu examen</span><small>Precio de fundador · pagas una vez</small></p>
-                </div>
-              )}
-              {c.key === "mentores" && <p className="pr-price"><b className="pr-soon-price">Próximamente</b><small>Te avisamos cuando abran</small></p>}
-              <ul className="pr-stack">
-                {c.stack.map((s) => {
-                  const [text, soon] = s.split("|");
-                  return <li key={s} className={soon ? "soon" : undefined}><Icon name="check" size={16} />{text}{soon && <span className="pr-soon">Pronto</span>}</li>;
-                })}
-              </ul>
-              {c.key === "gratis" && <Link className="btn pr-ghost lg" href="/diagnostico">Empieza gratis</Link>}
-              {c.key === "sprint" && <SprintCta onPricing />}
-              {c.key === "mentores" && <Link className="btn pr-ghost lg" href="/diagnostico">Avísame</Link>}
-            </article>
-          ))}
+          <PlanCard c={CARDS[0]} />
+          <SprintCard id="sprint" cta={<SprintCta onPricing />} />
+          <PlanCard c={CARDS[1]} />
         </div>
 
         {/* 3 · value equation */}

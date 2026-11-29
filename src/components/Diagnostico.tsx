@@ -15,6 +15,7 @@ import { MODE_LABEL } from "@/lib/device";
 import { useDevice } from "./Device";
 import SheetStep from "./SheetStep";
 import LeadForm from "./LeadForm";
+import { SprintCard, SprintCta } from "./OfferParts";
 import { IlloDiagnostic } from "./Illos";
 
 type State = DiagState;
@@ -322,7 +323,8 @@ export default function Diagnostico() {
           </div>
         </section>
 
-        <section className="tile span-7" aria-labelledby="rd-miss">
+        <div className="span-7 rd-side">
+        <section className="tile" aria-labelledby="rd-miss">
           <header className="rd-sh"><h2 id="rd-miss">Preguntas a repasar</h2><span className="rd-count">{wrong.length}</span></header>
           {wrong.length ? (
             <div className="rq">
@@ -339,24 +341,6 @@ export default function Diagnostico() {
             </div>
           ) : <p className="muted">Acertaste todas las de opción múltiple. Las hojas de examen dicen dónde se te van las marcas.</p>}
         </section>
-
-        <div className="span-5 rd-side">
-          <section className="tile hero-step rd-sprint" aria-label="Siguiente paso">
-            <span className="hs-eyebrow">Siguiente paso</span>
-            <h2>Sprint al 7</h2>
-            <ul className="rs-list">
-              <li>Hojas personalizadas sin límite, en el orden de tu plan</li>
-              <li>Simulacros de Prueba 2 con tiempo real</li>
-              <li>Corrección automática con el esquema de marcas</li>
-            </ul>
-            <p className="rs-price"><b>$19 USD</b> al mes, o <b>$59</b> hasta tu examen con precio de fundador</p>
-            {PREVENTA ? (
-              <a className="btn onbrand" href={PREVENTA} target="_blank" rel="noopener">Empieza tu Sprint · Mercado Pago</a>
-            ) : (
-              <Link className="btn onbrand" href="/precios#sprint">Ver el Sprint al 7</Link>
-            )}
-            <span className="rs-fine">14 días para probarlo o te devolvemos el dinero.</span>
-          </section>
           <LeadForm result={{
             nivel: s.level,
             dispositivo: MODE_LABEL[mode],
@@ -370,6 +354,12 @@ export default function Diagnostico() {
             E: tally.E.possible ? `${Math.round(share(tally.E) * 100)}%` : "",
             hojas: `${sheetsDone}/${SHEETS.length}`,
           }} />
+        </div>
+
+        <div className="span-5 rd-side">
+          {/* the same card as /precios */}
+          <SprintCard cta={<SprintCta />} />
+
         </div>
       </div>
 

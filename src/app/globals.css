@@ -994,17 +994,13 @@ html[data-mode="telefono"] .ro-grade { padding: 0 0 18px; border-right: 0; borde
 .rq summary:hover .rq-topic { color: var(--vec); }
 
 /* the side column: the next step (the one accent card), then the sign-up */
-.rd-side { display: grid; gap: 20px; align-content: start; min-width: 0; }
-.rdash .rd-sprint { padding: 24px; gap: 12px; border-width: 1px; border-bottom-width: 5px; }
-.rd-sprint h2 { font-size: clamp(1.5rem, 2.4vw, 1.8rem); }
-.rs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.rs-list li { position: relative; padding-left: 26px; font: 700 0.93rem var(--body); color: var(--ink); }
-.rs-list li::before { content: ""; position: absolute; left: 2px; top: 0.3em; width: 14px; height: 8px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); rotate: -45deg; }
-.rs-price { margin: 4px 0 0; font-size: 0.95rem; color: var(--ink); }
-.rd-sprint .btn { justify-self: start; }
-.rs-fine { font: 700 0.8rem var(--body); color: var(--ink); opacity: 0.8; }
-.rdash .lead .fields { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 900px) { .rdash .lead .fields { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.rd-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; min-width: 0; }
+.rd-side > * { grid-column: 1 / -1; }
+/* the Sprint card is the one from /precios (offer.css); here it does not lift, and leaves room for its flag */
+.rdash .pr-card.hot { transform: none; margin-top: 14px; }
+/* wide screens: the offer follows you down the sign-up form */
+@media (min-width: 901px) { .rdash .rd-side > .pr-card.hot { position: sticky; top: 80px; } }
+.rdash .lead { border-width: 1px; border-radius: 20px; padding: 22px 24px; }
 
 /* ---------- exercises: what you need stays in view (SheetStep) ----------
    --stick: where sticky things start under the pen/symbol bar. The symbol bar sits under the site

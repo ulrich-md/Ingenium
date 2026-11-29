@@ -75,8 +75,8 @@ export default function LeadForm({ result }: { result: LeadResult }) {
         </label>
       </div>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
-      <label className="check"><input type="checkbox" name="sprint" id="lead-sprint" defaultChecked /> Avísame cuando lleguen los mentores que sacaron 7</label>
-      <label className="check"><input type="checkbox" name="acepto" id="lead-acepto" /> Acepto el <Link href="/privacidad" target="_blank">aviso de privacidad</Link>. Si soy menor de edad, tengo permiso de mi madre, padre o tutor.</label>
+      <label className="check"><input type="checkbox" name="sprint" id="lead-sprint" defaultChecked /> <span>Avísame cuando lleguen los mentores que sacaron 7</span></label>
+      <label className="check"><input type="checkbox" name="acepto" id="lead-acepto" /> <span>Acepto el <Link href="/privacidad" target="_blank">aviso de privacidad</Link>. Si soy menor de edad, tengo permiso de mi madre, padre o tutor.</span></label>
       {err && <p role="alert" style={{ color: "var(--bad)", fontSize: ".9rem" }}>{err}</p>}
       <button className="btn primary" type="submit" disabled={busy}>{busy ? "Enviando…" : "Enviarme mi plan"}</button>
     </form>

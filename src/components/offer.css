@@ -1,0 +1,40 @@
+/* The plan cards of /precios (OfferParts: SprintCard and the plan articles), shared with the
+   diagnostic's dashboard. Self-contained: the card carries the Sprint al 7 world's colors (deep
+   indigo, iridescent edge), so it looks the same on the dark pricing section and on a light page. */
+.pr-card { --sp-bg2: #141a4a; --sp-line: rgba(255, 255, 255, 0.12); --sp-text: rgba(255, 255, 255, 0.78);
+  --iri: linear-gradient(100deg, #38d3ff 0%, #6c7bff 38%, #c05cf0 68%, #ff7eb0 88%, #ffc23d 100%); color: #fff; }
+.i3d { display: block; height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)); }
+.sp-btn { background: #fff; color: #3b2bd0; border: 0; border-bottom: 4px solid #c9c4ff; min-width: 240px; }
+.sp-btn:hover { background: #f4f2ff; }
+.pr-card { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 12px; padding: 24px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid var(--sp-line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 48px rgba(0, 0, 0, 0.3); scroll-margin-top: 80px; }
+.pr-card.hot { background: linear-gradient(var(--sp-bg2), var(--sp-bg2)) padding-box, var(--iri) border-box; border: 3px solid transparent; transform: translateY(-14px); box-shadow: 0 0 60px rgba(108, 123, 255, 0.35), 0 30px 60px rgba(0, 0, 0, 0.4); }
+.pr-card.hot:target { box-shadow: 0 0 0 4px #fff, 0 0 60px rgba(108, 123, 255, 0.5); }
+.pr-flag { position: absolute; top: -14px; left: 50%; translate: -50% 0; background: var(--iri); color: #fff; font: 900 0.76rem var(--body); letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); white-space: nowrap; }
+.pr-card-head { display: flex; justify-content: space-between; align-items: center; }
+.pr-tag { font: 800 0.74rem var(--body); letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); border: 1px solid var(--sp-line); padding: 4px 10px; border-radius: 999px; }
+.pr-card h2 { font-size: 1.5rem; }
+.pr-card.hot h2 { background: var(--iri); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; font-size: 1.8rem; }
+.pr-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pr-price b { font: 900 2.6rem/1 var(--display); }
+.pr-price s { font: 800 1.2rem var(--display); color: rgba(255, 255, 255, 0.5); }
+.pr-price small { flex-basis: 100%; color: var(--sp-text); font-weight: 700; }
+.pr-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; align-content: start; }
+.pr-stack li { display: flex; gap: 9px; align-items: flex-start; color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; }
+.pr-stack li svg { color: #6fe0ff; flex: 0 0 auto; margin-top: 3px; }
+.pr-stack li.soon { color: rgba(255, 255, 255, 0.6); }
+.pr-soon { margin-left: 6px; font: 800 0.66rem var(--body); letter-spacing: 0.05em; text-transform: uppercase; background: rgba(255, 194, 61, 0.18); color: #ffd36b; padding: 2px 7px; border-radius: 99px; white-space: nowrap; align-self: center; }
+.pr-card .btn { width: 100%; min-width: 0; }
+.pr-billing { display: grid; gap: 10px; }
+.pr-per { font: 800 0.9rem var(--body); color: rgba(255, 255, 255, 0.8); }
+.pr-best { position: relative; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 211, 107, 0.4); }
+.pr-best-tag { position: absolute; top: -10px; right: 12px; font: 900 0.66rem var(--body); letter-spacing: 0.06em; text-transform: uppercase; background: var(--sun); color: var(--ink); padding: 3px 8px; border-radius: 99px; }
+.pr-best small b { color: #ffd36b; }
+.pr-soon-price { font-size: 1.6rem !important; }
+.pr-card.later { opacity: 0.78; border-style: dashed; }
+.pr-card.later .pr-stack li svg { color: rgba(255, 255, 255, 0.45); }
+.pr-soon.big { font-size: 0.74rem; padding: 4px 10px; margin: 0; }
+.pr-price small b { font: inherit; color: #ffd36b; }
+@media (max-width: 900px) { .pr-card.hot { transform: none; order: -1; margin-top: 12px; } }
+/* the card's button reads like the pricing page's on any page */
+.pr-card .btn { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9rem; }
