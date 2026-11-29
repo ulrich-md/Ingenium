@@ -419,10 +419,25 @@
   position: relative; overflow: hidden; isolation: isolate; color: var(--ink);
   background: radial-gradient(1100px 600px at 30% 18%, rgba(255, 255, 255, 0.14), transparent 70%), linear-gradient(180deg, var(--sky) 0%, var(--sky) 48%, var(--sky-2) 100%); }
 .sky :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* texture: faint graph paper (the exam's), fading out towards the edges and the bottom */
+.sky::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 20%, #000 35%, transparent 85%); mask-image: radial-gradient(120% 90% at 50% 20%, #000 35%, transparent 85%); }
+/* far clouds: blurred, translucent, and placed where there is no white text */
+.sky-cloud.far { z-index: 0; filter: blur(2px); opacity: 0.5; translate: calc(var(--mx) * -6px) 0; transition: translate 0.4s ease-out; }
+.sky-cloud.f1 { width: 150px; right: 3%; top: 3%; opacity: 0.55; }
+.sky-cloud.f2 { width: 230px; left: -3%; bottom: 150px; opacity: 0.4; }
+.sky-cloud.f3 { width: 170px; left: 40%; bottom: 120px; opacity: 0.35; filter: blur(3px); }
+.sky-cloud.f4 { width: 260px; right: -4%; top: 52%; opacity: 0.45; filter: blur(3px); }
 .sky-in { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "head head" "copy art";
   column-gap: 48px; padding-block: 56px 140px; }
 .sky-head { grid-area: head; position: relative; z-index: 3; }
-.sky-kicker { margin: 0 0 14px; font: 900 0.8rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.sky-kicker { margin: 0 0 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font: 900 0.8rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+/* the subject, big and green (the brand's "correct"), so nobody wonders what Kwanta is for */
+.sky-subject { display: inline-block; padding: 8px 18px 7px; border-radius: 14px; background: #58c23a; border-bottom: 5px solid #3f9a25;
+  font: 1000 clamp(1.15rem, 1.7vw, 1.55rem)/1 var(--display); letter-spacing: 0.06em; color: var(--ink); box-shadow: 0 10px 22px rgba(8, 40, 80, 0.18); }
 
 /* the headline: extruded white letters, the 7 in yellow, one line on wide screens */
 .sky-mega { margin: 0; font: 1000 clamp(5rem, 13.6vw, 12.6rem)/0.84 var(--display); letter-spacing: -0.04em; text-transform: uppercase; color: #fff; white-space: nowrap; }
@@ -498,7 +513,13 @@
 /* phones and tablets: the headline first and very big, then the sentence and the button; the product below */
 @media (max-width: 860px) {
   .sky-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "copy" "art"; padding-block: 30px 110px; justify-items: center; text-align: center; }
-  .sky-kicker { margin-bottom: 12px; font-size: 0.72rem; letter-spacing: 0.08em; text-wrap: balance; }
+  .sky-kicker { margin-bottom: 16px; justify-content: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.08em; text-wrap: balance; }
+  .sky-kicker > span:last-child { flex-basis: 100%; }
+  .sky-subject { font-size: 1.2rem; padding: 7px 16px 6px; }
+  .sky-cloud.f1 { width: 96px; right: -4%; top: 2%; }
+  .sky-cloud.f2 { width: 150px; left: -12%; bottom: auto; top: 50%; }
+  .sky-cloud.f3 { display: none; }
+  .sky-cloud.f4 { width: 150px; right: -14%; top: 34%; }
   .sky-mega { font-size: clamp(4.4rem, 24vw, 9rem); line-height: 0.86; }
   .sky-line { display: block; }
   .sky-line + .sky-line { margin-left: 0; }
