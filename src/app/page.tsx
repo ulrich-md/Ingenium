@@ -115,7 +115,7 @@ export default function Home() {
           <div className="zz-text">
             <span className="zz-kick"><Icon name="chart" size={16} />Nota proyectada</span>
             <h2>Tu nota, del 1 al 7</h2>
-            <p>Hasta que lo mides, tu nivel está en superposición. El diagnóstico lo ubica en un nivel de energía del 1 al 7, y cada hoja que resuelves te acerca al siguiente salto.</p>
+            <p>El diagnóstico te ubica en un nivel de energía del 1 al 7. Cada hoja que resuelves te acerca al siguiente salto, hasta llegar al 7.</p>
           </div>
           <div className="zz-art zz-levels">
             <PsiPic pose="racha" />
