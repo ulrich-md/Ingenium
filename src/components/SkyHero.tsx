@@ -3,12 +3,12 @@ import HeroSheet from "./HeroSheet";
 import PsiPic from "./PsiPic";
 import SkyHeroFx from "./SkyHeroFx";
 
-/** The landing hero: a deep sky, a giant headline in layers (outlined echo, extruded letters,
- *  cast shadow) with a single yellow accent on the 7, and the product itself on the right: an
- *  exam sheet that writes itself and gets its M1/A1 marks, with Psi waving from his box in front.
- *  Clouds on three planes; the planes move with the pointer (SkyHeroFx). Every animation runs
- *  once and ends in under 5 s (WCAG 2.2.2); none with prefers-reduced-motion.
- *  Trust is only what is true today: the 2025 syllabus, the Paper 2 format, free, no account.
+/** The landing hero: a deep sky and a giant headline (extruded letters, a single yellow accent on
+ *  the 7) across the full width; under it the sentence and the button on the left, and the product
+ *  on the right: an exam sheet that writes itself and gets its M1/A1 marks, Psi waving in front.
+ *  Quiet by design: one headline, one sentence, one button, the product; lots of sky around them.
+ *  The art's planes move with the pointer (SkyHeroFx). Every animation runs once and ends in
+ *  under 5 s (WCAG 2.2.2); none with prefers-reduced-motion.
  *  Styles: src/app/landing.css (sky-*). Cloud: Microsoft Fluent Emoji 3D (MIT). */
 
 const LINES = ["SUBE", "AL 7."];
@@ -38,40 +38,31 @@ export default function SkyHero() {
   return (
     <section id="sky" className="sky" aria-labelledby="sky-title">
       <SkyHeroFx />
-      {/* far clouds: small, blurred, behind everything */}
-      <Cloud className="far f1" />
-      <Cloud className="far f2" />
-      <Cloud className="far f3" />
-
       <div className="wrap sky-in">
-        <div className="sky-copy">
+        {/* one idea, very big: the headline runs the full width on desktop */}
+        <div className="sky-head">
           <p className="sky-kicker">Física IB · temario 2025 · NM y NS · en español</p>
           <h1 id="sky-title" className="sky-mega">
             <span className="sr">Sube hasta el 7 en Física IB, hoja por hoja.</span>
-            <span className="sky-echo" aria-hidden="true">SUBE<br />AL <span className="seven">7.</span></span>
             <span className="sky-main" aria-hidden="true"><Letters /></span>
           </h1>
-          <p className="sky-lede"><i aria-hidden="true" />Hojas de examen estilo Prueba 2 que escribes a mano o tecleas, corregidas paso a paso con el esquema de marcas.</p>
+        </div>
+
+        <div className="sky-copy">
+          <p className="sky-lede">Hojas de examen estilo Prueba 2 que escribes a mano o tecleas, corregidas paso a paso con el esquema de marcas.</p>
           <div className="sky-ctas">
-            <Link className="btn sky-btn lg" href="/diagnostico">Haz el diagnóstico gratis</Link>
+            <Link className="btn sky-btn" href="/diagnostico">Haz el diagnóstico gratis</Link>
             <p className="sky-note">15 minutos · tu nota del 1 al 7 · sin crear cuenta</p>
             <p className="sky-login">¿Ya tienes cuenta? <Link href="/entrar">Entra</Link></p>
           </div>
-          {/* proof without users yet: the size of the product, counted from src/lib/bank (TOPICS) */}
-          <ul className="sky-facts" aria-label="Kwanta en números">
-            <li><b>149</b><span>tipos de ejercicio, con números nuevos cada vez</span></li>
-            <li><b>24</b><span>subtemas de las 5 unidades</span></li>
-            <li><b>12</b><span>semanas de plan, por lo que más te cuesta</span></li>
-          </ul>
         </div>
 
         {/* the product: the sheet marks itself; Psi waves from his box in front of it */}
         <div className="sky-art">
-          <Cloud className="mid m1" />
-          <Cloud className="mid m2" />
+          <Cloud className="mid" />
           <div className="sky-sheet"><HeroSheet live /></div>
-          <div className="sky-psi"><PsiPic pose="saluda" priority decorative sizes="(max-width: 860px) 200px, 300px" /></div>
-          <Cloud className="near n1" />
+          <div className="sky-psi"><PsiPic pose="saluda" priority decorative sizes="(max-width: 860px) 220px, 340px" /></div>
+          <Cloud className="near" />
         </div>
       </div>
 
