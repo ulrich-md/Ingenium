@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import "./fonts.css";
 import "./globals.css";
 import "@/components/psi.css";
 import { Mark } from "@/components/Brand";
@@ -38,12 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500..1000;1,800..1000&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600;700&display=swap"
-        />
+        {/* self-hosted fonts (src/app/fonts.css): preload the one every headline and button uses */}
+        <link rel="preload" href="/fonts/nunito-normal-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <DeviceProvider>

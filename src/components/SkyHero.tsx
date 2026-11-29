@@ -1,14 +1,15 @@
-"use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import HeroSheet from "./HeroSheet";
 import PsiPic from "./PsiPic";
+import SkyHeroFx from "./SkyHeroFx";
 
-/** The landing hero, after the Aero tennis club landing: a deep sky, a giant headline in three
- *  layers (outlined echo, extruded letters, cast shadow) with Psi breaking through it, clouds on
- *  three planes (far and blurred, behind Psi, one in front of the box) and a single yellow accent.
- *  The layers move at different speeds with the pointer (parallax); the letters drop in once and
- *  the 7 keeps a slow pulse. No motion with prefers-reduced-motion. Styles: src/app/landing.css (sky-*).
- *  Cloud: Microsoft Fluent Emoji 3D (MIT), upscaled ×4 with Real-ESRGAN. */
+/** The landing hero: a deep sky, a giant headline in layers (outlined echo, extruded letters,
+ *  cast shadow) with a single yellow accent on the 7, and the product itself on the right: an
+ *  exam sheet that writes itself and gets its M1/A1 marks, with Psi waving from his box in front.
+ *  Clouds on three planes; the planes move with the pointer (SkyHeroFx). Every animation runs
+ *  once and ends in under 5 s (WCAG 2.2.2); none with prefers-reduced-motion.
+ *  Trust is only what is true today: the 2025 syllabus, the Paper 2 format, free, no account.
+ *  Styles: src/app/landing.css (sky-*). Cloud: Microsoft Fluent Emoji 3D (MIT). */
 
 const LINES = ["SUBE", "AL 7."];
 
@@ -34,54 +35,37 @@ const Cloud = ({ className }: { className: string }) => (
 );
 
 export default function SkyHero() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
-    let frame = 0, mx = 0, my = 0;
-    const apply = () => { frame = 0; el.style.setProperty("--mx", mx.toFixed(3)); el.style.setProperty("--my", my.toFixed(3)); };
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width) * 2 - 1; my = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-    const leave = () => { mx = 0; my = 0; if (!frame) frame = requestAnimationFrame(apply); };
-    el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); cancelAnimationFrame(frame); };
-  }, []);
-
   return (
-    <section ref={ref} className="sky" aria-labelledby="sky-title">
+    <section id="sky" className="sky" aria-labelledby="sky-title">
+      <SkyHeroFx />
       {/* far clouds: small, blurred, behind everything */}
       <Cloud className="far f1" />
       <Cloud className="far f2" />
       <Cloud className="far f3" />
 
       <div className="wrap sky-in">
-        <p className="sky-kicker">Física IB · NM y NS · en español</p>
-        <div className="sky-stage">
+        <div className="sky-copy">
+          <p className="sky-kicker">Física IB · temario 2025 · NM y NS · en español</p>
           <h1 id="sky-title" className="sky-mega">
             <span className="sr">Sube hasta el 7 en Física IB, hoja por hoja.</span>
             <span className="sky-echo" aria-hidden="true">SUBE<br />AL <span className="seven">7.</span></span>
             <span className="sky-main" aria-hidden="true"><Letters /></span>
           </h1>
-          <div className="sky-psi">
-            <Cloud className="mid m1" />
-            <Cloud className="mid m2" />
-            <PsiPic pose="saluda" priority />
-            <Cloud className="near n1" />
-            <span className="stk stk-m1" aria-hidden="true">M1 ✓</span>
-            <span className="stk stk-n7" aria-hidden="true">n = 7</span>
-          </div>
-        </div>
-        <div className="sky-bottom">
-          <p className="sky-lede"><i aria-hidden="true" />Hojas de examen de Física IB que escribes a mano o tecleas, corregidas con el esquema de marcas.</p>
+          <p className="sky-lede"><i aria-hidden="true" />Hojas de examen estilo Prueba 2 que escribes a mano o tecleas, corregidas paso a paso con el esquema de marcas.</p>
           <div className="sky-ctas">
             <Link className="btn sky-btn lg" href="/diagnostico">Haz el diagnóstico gratis</Link>
-            <Link className="btn sky-ghost lg" href="/entrar">Ya tengo cuenta</Link>
+            <p className="sky-note">15 minutos · tu nota del 1 al 7 · sin crear cuenta</p>
+            <p className="sky-login">¿Ya tienes cuenta? <Link href="/entrar">Entra</Link></p>
           </div>
-          <p className="sky-note">15 minutos · sin crear cuenta</p>
+        </div>
+
+        {/* the product: the sheet marks itself; Psi waves from his box in front of it */}
+        <div className="sky-art">
+          <Cloud className="mid m1" />
+          <Cloud className="mid m2" />
+          <div className="sky-sheet"><HeroSheet live /></div>
+          <div className="sky-psi"><PsiPic pose="saluda" priority decorative sizes="(max-width: 860px) 200px, 300px" /></div>
+          <Cloud className="near n1" />
         </div>
       </div>
 

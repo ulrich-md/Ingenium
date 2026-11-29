@@ -18,13 +18,21 @@ const ALT: Record<PsiPose, string> = {
   premium: "Psi iridiscente con birrete y medalla del 7",
 };
 
-export default function PsiPic({ pose, priority = false, decorative = false, className = "" }: {
+/** Poses that also ship a 640 px copy (psi-<pose>-640.webp) for small screens. */
+const SMALL = new Set<PsiPose>(["saluda"]);
+
+export default function PsiPic({ pose, priority = false, decorative = false, className = "", sizes }: {
   pose: PsiPose; priority?: boolean; decorative?: boolean; className?: string;
+  /** with `sizes`, poses in SMALL get a srcset (640 / 1024 px) */
+  sizes?: string;
 }) {
+  const responsive = sizes && SMALL.has(pose);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/psi/psi-${pose}.webp`}
+      srcSet={responsive ? `/psi/psi-${pose}-640.webp 640w, /psi/psi-${pose}.webp 1024w` : undefined}
+      sizes={responsive ? sizes : undefined}
       width={1024}
       height={1024}
       alt={decorative ? "" : ALT[pose]}
