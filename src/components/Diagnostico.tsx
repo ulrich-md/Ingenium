@@ -17,6 +17,8 @@ import { EnergyLevels } from "./Brand";
 import SheetStep from "./SheetStep";
 import LeadForm from "./LeadForm";
 import { IlloDiagnostic, IlloMedal } from "./Illos";
+import Icon from "./Icon";
+import type { UiIconName } from "./uiIcons";
 
 type State = DiagState;
 const KEY = DIAG_KEY;
@@ -228,92 +230,147 @@ export default function Diagnostico() {
     );
   }
 
-  /* ---------- results ---------- */
+  /* ---------- results: a dashboard ---------- */
   const wrong = MCQS.filter((q) => s.answers[q.id] !== undefined && s.answers[q.id] !== q.answer);
   const { tally, sheetsDone, earned, possible, grade, weeks } = diagResult(s);
+  const pctAll = Math.round((earned / Math.max(1, possible)) * 100);
+  const mcqRight = MCQS.filter((q) => s.answers[q.id] === q.answer).length;
+  const measured = UNITS.filter((u) => tally[u].possible > 0);
+  const strongest = measured.length ? measured.reduce((a, b) => (share(tally[b]) > share(tally[a]) ? b : a)) : null;
+  const first = weeks[0].unit;
+  // the 12 weeks as cells, each in its unit's color; the last two are mocks
+  const cells: (Unit | "M")[] = [];
+  weeks.forEach((b) => { for (let w = b.weeks[0]; w <= b.weeks[1]; w++) cells.push(b.unit); });
+  while (cells.length < 12) cells.push("M");
 
   return (
-    <div className="diag wrap res">
-      <p className="eyebrow">Tu diagnóstico · Física IB {s.level}</p>
-      <div className="res-top">
-        <div style={{ display: "grid", gap: 10 }}>
-          <span className="muted">Nota proyectada hoy</span>
-          <span className="grade">{grade}<small> / 7</small></span>
-          <span className="muted">{earned} de {possible} marcas · {Math.round((earned / Math.max(1, possible)) * 100)}%</span>
+    <div className="diag wrap rdash">
+      <header className="rd-head">
+        <div className="rd-title">
+          <p className="eyebrow">Tu diagnóstico · Física IB {s.level}</p>
+          <h1>Tu punto de partida</h1>
+        </div>
+        <div className="rd-actions">
+          <button className="btn sm" type="button" onClick={restart}>Repetir diagnóstico</button>
+          <Link className="btn ghost sm" href="/">Inicio</Link>
+        </div>
+      </header>
+
+      <div className="bento">
+        {/* the grade: the one celeste tile */}
+        <section className="tile span-4 rd-grade" aria-label="Nota proyectada">
+          <span className="rd-eyebrow">Nota proyectada hoy</span>
+          <span className="rd-num"><span className="markhl">{grade}</span><small>/ 7</small></span>
+          <span className="rd-sub">{earned} de {possible} marcas · {pctAll}%</span>
           {sheetsDone === 0 && <span className="pill sun">Solo opción múltiple: menos preciso</span>}
-          <p style={{ maxWidth: "48ch" }}>
-            {grade >= 7 ? "Ya estás en el nivel 7. El reto es mantenerlo en todas las unidades y bajo tiempo de examen." : `Tu meta es el nivel 7. Para llegar, el plan empieza por ${UNIT_NAME[weeks[0].unit].toLowerCase()}.`}
+          <p className="rd-say">
+            {grade >= 7 ? "Ya estás en el 7. El reto es sostenerlo en todas las unidades y con tiempo de examen." : <>Tu meta es el 7. El plan empieza por <b>{UNIT_NAME[first].toLowerCase()}</b>.</>}
           </p>
-        </div>
-        <div className="card res-levels"><IlloMedal n={grade} className="res-medal" /><EnergyLevels grade={grade} /></div>
-      </div>
+          <IlloMedal n={grade} className="rd-medal" />
+        </section>
 
-      <div className="card">
-        <h3>Por unidad</h3>
-        <div className="bars">
-          {UNITS.map((u) => {
-            const t = tally[u];
-            const pct = Math.round(share(t) * 100);
-            return (
-              <div className="bar" key={u}>
-                <div className="row"><span><b>{u}</b> · {UNIT_NAME[u]}</span><span className="mono">{t.possible ? `${t.earned}/${t.possible} · ${pct}%` : "sin datos"}</span></div>
-                <div className="track"><i style={{ width: `${t.possible ? pct : 0}%`, background: UCOL[u] }} /></div>
-              </div>
-            );
-          })}
-        </div>
-        <p className="muted" style={{ fontSize: ".84rem" }}>La nota usa fronteras aproximadas: las reales cambian en cada convocatoria. Con 24 marcas es una estimación, no una predicción.</p>
-      </div>
+        <section className="tile span-8 rd-levels" aria-label="De hoy a la meta">
+          <div className="tile-head"><span className="eyebrow">De hoy a la meta</span><span className="rd-gap">{grade >= 7 ? "En la meta" : `${7 - grade} ${7 - grade === 1 ? "nivel" : "niveles"} por subir`}</span></div>
+          <EnergyLevels grade={grade} />
+        </section>
 
-      <div style={{ display: "grid", gap: 10 }}>
-        <h3>Tu plan de 12 semanas</h3>
-        <ul className="plan">
-          {weeks.map((b) => (
-            <li key={b.unit}>
-              <span className="wk">Semana{b.weeks[0] === b.weeks[1] ? ` ${b.weeks[0]}` : `s ${b.weeks[0]}–${b.weeks[1]}`}</span>
-              <span><b>{b.unit}</b> · {UNIT_NAME[b.unit]} <span className="muted">({Math.round(share(tally[b.unit]) * 100)}% hoy)</span></span>
+        <Kpi icon="check" value={`${mcqRight}/${MCQS.length}`} label="opción múltiple correctas" />
+        <Kpi icon="exam" value={`${sheetsDone}/${SHEETS.length}`} label="hojas de examen hechas" />
+        <Kpi icon="chart" value={strongest ? `${strongest} · ${Math.round(share(tally[strongest]) * 100)}%` : "—"} label={strongest ? `tu unidad más fuerte: ${UNIT_NAME[strongest].toLowerCase()}` : "unidad más fuerte"} />
+        <Kpi icon="target" value={`${first} · ${Math.round(share(tally[first]) * 100)}%`} label={`empiezas por: ${UNIT_NAME[first].toLowerCase()}`} />
+
+        <section className="tile span-7" aria-label="Resultado por unidad">
+          <div className="tile-head"><span className="eyebrow">Por unidad</span><span className="muted rd-small">marcas conseguidas</span></div>
+          <ul className="rd-bars">
+            {UNITS.map((u) => {
+              const t = tally[u];
+              const pct = Math.round(share(t) * 100);
+              return (
+                <li key={u}>
+                  <span className="ubadge sm" style={{ background: UCOL[u] }}>{u}</span>
+                  <span className="rd-bar-name">{UNIT_NAME[u]}</span>
+                  <span className="rd-bar-val mono">{t.possible ? `${pct}%` : "—"}</span>
+                  <span className="rd-track" aria-hidden="true"><i style={{ width: `${t.possible ? Math.max(pct, 2) : 0}%`, background: UCOL[u] }} /></span>
+                  <span className="rd-bar-sub muted">{t.possible ? `${t.earned} de ${t.possible} marcas` : "sin preguntas de esta unidad"}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="tile span-5" aria-label="Tu plan de 12 semanas">
+          <div className="tile-head"><span className="eyebrow">Tu plan de 12 semanas</span></div>
+          <div className="rd-weeks" role="img" aria-label="Las 12 semanas del plan, coloreadas por unidad; las dos últimas son simulacros">
+            {cells.map((c, i) => <i key={i} style={{ background: c === "M" ? "var(--ink)" : UCOL[c] }} title={`Semana ${i + 1}`} />)}
+          </div>
+          <ul className="uplan">
+            {weeks.map((b) => (
+              <li key={b.unit} style={{ background: `var(--t${b.unit})` }}>
+                <span className="ubadge" style={{ background: UCOL[b.unit] }}>{b.unit}</span>
+                <span>{UNIT_NAME[b.unit]}</span>
+                <span className="wk">Sem. {b.weeks[0]}{b.weeks[1] !== b.weeks[0] ? `–${b.weeks[1]}` : ""}</span>
+              </li>
+            ))}
+            <li style={{ background: "var(--surface2)" }}>
+              <span className="ubadge" style={{ background: "var(--ink)" }}>P</span>
+              <span>Simulacros de Prueba 1 y 2</span>
+              <span className="wk">Sem. 11–12</span>
             </li>
-          ))}
-          <li><span className="wk">Semanas 11–12</span><span><b>Simulacros</b> · Prueba 1 y Prueba 2 completas con tiempo</span></li>
-        </ul>
+          </ul>
+        </section>
+
+        <section className="tile span-7" aria-label="Lo que te costó">
+          <div className="tile-head"><span className="eyebrow">Lo que te costó</span><span className="muted rd-small">{wrong.length ? `${wrong.length} de ${MCQS.length} de opción múltiple` : "nada en opción múltiple"}</span></div>
+          {wrong.length ? (
+            <div className="rd-miss">
+              {wrong.map((q, i) => (
+                <details key={q.id} open={i === 0}>
+                  <summary><span className="ubadge sm" style={{ background: UCOL[q.unit] }}>{q.unit}</span><span>{q.topic}</span></summary>
+                  <p>{q.why}</p>
+                </details>
+              ))}
+            </div>
+          ) : <p className="muted">Acertaste todas las de opción múltiple. Las hojas de examen dicen dónde se te van las marcas.</p>}
+        </section>
+
+        <div className="span-5 rd-side">
+          <section className="tile hero-step rd-sprint" aria-label="Sprint al 7">
+            <span className="hs-eyebrow">Siguiente paso</span>
+            <h2>Sprint al 7</h2>
+            <p>Tu plan completo: hojas sin límite, simulacros de Prueba 2 y corrección automática. $19 USD al mes, o $59 hasta tu examen con precio de fundador. 14 días para probarlo o te devolvemos el dinero.</p>
+            {PREVENTA ? (
+              <a className="btn onbrand" href={PREVENTA} target="_blank" rel="noopener">Empieza tu Sprint · Mercado Pago</a>
+            ) : (
+              <Link className="btn onbrand" href="/precios#sprint">Ver el Sprint al 7</Link>
+            )}
+          </section>
+          <LeadForm result={{
+            nivel: s.level,
+            dispositivo: MODE_LABEL[mode],
+            nota: String(grade),
+            marcas: `${earned}/${possible}`,
+            porcentaje: `${pctAll}%`,
+            A: tally.A.possible ? `${Math.round(share(tally.A) * 100)}%` : "",
+            B: tally.B.possible ? `${Math.round(share(tally.B) * 100)}%` : "",
+            C: tally.C.possible ? `${Math.round(share(tally.C) * 100)}%` : "",
+            D: tally.D.possible ? `${Math.round(share(tally.D) * 100)}%` : "",
+            E: tally.E.possible ? `${Math.round(share(tally.E) * 100)}%` : "",
+            hojas: `${sheetsDone}/${SHEETS.length}`,
+          }} />
+        </div>
       </div>
 
-      {wrong.length > 0 && (
-        <div style={{ display: "grid", gap: 10 }}>
-          <h3>Lo que te costó</h3>
-          {wrong.map((q) => (
-            <div key={q.id} className="why no"><b>{q.topic}.</b> {q.why}</div>
-          ))}
-        </div>
-      )}
+      <p className="muted rd-small">La nota usa fronteras aproximadas: las reales cambian en cada convocatoria. Con {possible} marcas es una estimación, no una predicción.</p>
+    </div>
+  );
+}
 
-      <LeadForm result={{
-        nivel: s.level,
-        dispositivo: MODE_LABEL[mode],
-        nota: String(grade),
-        marcas: `${earned}/${possible}`,
-        porcentaje: `${Math.round((earned / Math.max(1, possible)) * 100)}%`,
-        A: tally.A.possible ? `${Math.round(share(tally.A) * 100)}%` : "",
-        B: tally.B.possible ? `${Math.round(share(tally.B) * 100)}%` : "",
-        C: tally.C.possible ? `${Math.round(share(tally.C) * 100)}%` : "",
-        D: tally.D.possible ? `${Math.round(share(tally.D) * 100)}%` : "",
-        E: tally.E.possible ? `${Math.round(share(tally.E) * 100)}%` : "",
-        hojas: `${sheetsDone}/${SHEETS.length}`,
-      }} />
-
-      <div className="callout" style={{ borderLeftColor: "var(--vec)" }}>
-        <b>Sprint al 7 · tu plan, completo</b>
-        <span>12 semanas de hojas personalizadas sin límite, simulacros de Prueba 2 y corrección automática. $19 USD al mes, o $59 hasta tu examen con precio de fundador. 14 días para probarlo o te devolvemos el dinero.</span>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 6 }}>
-          {PREVENTA ? (
-            <a className="btn sig" href={PREVENTA} target="_blank" rel="noopener">Empieza tu Sprint · Mercado Pago</a>
-          ) : (
-            <Link className="btn sig" href="/precios#sprint">Ver el Sprint al 7</Link>
-          )}
-          <button className="btn" type="button" onClick={restart}>Repetir diagnóstico</button>
-          <Link className="btn ghost" href="/">Inicio</Link>
-        </div>
-      </div>
+function Kpi({ icon, value, label }: { icon: UiIconName; value: string; label: string }) {
+  return (
+    <div className="tile span-3 kpi">
+      <span className="kpi-ic"><Icon name={icon} size={20} /></span>
+      <b className="kpi-n">{value}</b>
+      <span className="kpi-l">{label}</span>
     </div>
   );
 }

@@ -137,6 +137,8 @@ export default function SheetStep({
 
   const partScore = (pi: number) => (awarded?.[pi] ?? []).filter((x) => x === true).length;
   const allSet = sheet.parts.every((p, i) => p.rules.every((_, j) => awarded?.[i]?.[j] != null));
+  const total = sheet.parts.reduce((a, _, i) => a + partScore(i), 0);
+  const max = sheet.parts.reduce((a, p) => a + p.marks, 0);
   const notes: RowNote[][] | undefined = marked && mode === "computadora" ? typedMarks.map((m) => m.notes) : undefined;
   const totals = marked ? sheet.parts.map((p, i) => (awarded?.[i]?.some((x) => x != null) ? partScore(i) : null)) : undefined;
   const wrote = mode === "ipad" ? strokes > 0 : typed.some((p) => p?.some((r) => r.trim()));
@@ -181,6 +183,7 @@ export default function SheetStep({
                   </button>
                 );
               })}
+              {showF && <button className="btn sm fbtn hb-f" type="button" aria-pressed={fOpen} onClick={() => setFOpen(!fOpen)}>Fórmulas</button>}
             </div>
           )}
           {canHint && showDatos && (
@@ -221,12 +224,12 @@ export default function SheetStep({
               </ol>
             </div>
           )}
-          {(exam || showF) && (
+          {(exam || (showF && !canHint)) && (
             // above the sheet: in an exam the arrows (clear of the pen bar and the clock), and the formulas
             <div className="sheettop">
               {exam?.onPrev ? <button className="btn sm" type="button" onClick={exam.onPrev}>← Anterior</button> : exam ? <SaveStatus /> : null}
               <span className="st-right">
-                {showF && <button className="btn sm fbtn" type="button" aria-pressed={fOpen} onClick={() => setFOpen(!fOpen)}>Fórmulas</button>}
+                {showF && !canHint && <button className="btn sm fbtn" type="button" aria-pressed={fOpen} onClick={() => setFOpen(!fOpen)}>Fórmulas</button>}
                 {exam && <button className="btn primary sm" type="button" onClick={onNext}>{nextLabel}</button>}
               </span>
             </div>
@@ -246,7 +249,7 @@ export default function SheetStep({
               />
             </SheetFit>
           </div>
-          {showF && fOpen && wide && <FormulaColumn topic={sheet.topic} onClose={() => setFOpen(false)} />}
+          {showF && fOpen && wide && <div className="fcol-rail"><FormulaColumn topic={sheet.topic} onClose={() => setFOpen(false)} /></div>}
           </div>
           {!exam && (
             <div className="sheetact">
@@ -260,6 +263,7 @@ export default function SheetStep({
           )}
         </div>
       ) : (
+      <>
       <div className={"sheetwrap marking" + (sheetOpen ? "" : " closed")}>
         <div className="desk">
           <SheetFit ipad={mode === "ipad"}>
@@ -289,7 +293,12 @@ export default function SheetStep({
                 <span className="grab" aria-hidden="true" />
                 {sheetOpen ? "Ocultar esquema para ver tu hoja" : "Mostrar esquema de marcas"}
               </button>
-              <span className="h">Corrección · {mode === "ipad" ? "márcate con el esquema" : "automática por renglón"}</span>
+              <div className="side-top">
+                <span className="h">Corrección · {mode === "ipad" ? "márcate con el esquema" : "automática por renglón"}</span>
+                <span className="side-total"><b>{total}</b> / {max} marcas</span>
+                <button className="btn primary" type="button" onClick={onNext} disabled={mode === "ipad" && !allSet}>{nextLabel}</button>
+                {mode === "ipad" && !allSet && <p className="muted" style={{ fontSize: ".82rem", margin: 0 }}>Marca todos los puntos para continuar.</p>}
+              </div>
               {mode === "ipad" && (
                 <p className="muted" style={{ fontSize: ".86rem" }}>En la versión final, la IA lee tu tinta y escribe las marcas en el margen. En esta demo, marca tú cada punto del esquema: ✓ si lo escribiste, ✗ si no.</p>
               )}
@@ -328,11 +337,18 @@ export default function SheetStep({
                   {showSample ? "Ocultar ejemplo" : "Ver ejemplo de corrección con IA"}
                 </button>
               )}
-              <button className="btn primary" type="button" onClick={onNext} disabled={mode === "ipad" && !allSet}>{nextLabel}</button>
-              {mode === "ipad" && !allSet && <p className="muted" style={{ fontSize: ".82rem" }}>Marca todos los puntos para continuar.</p>}
           </>
         </aside>
       </div>
+      {/* wide screens: the score and the next step stay at the bottom of the screen (narrow ones have them atop the panel) */}
+      <div className="sheetact marked-act">
+        <span className="ma-score"><b>{total}</b> / {max} marcas</span>
+        <span className="sa-main">
+          {mode === "ipad" && !allSet && <span className="muted sa-hint">Marca todos los puntos para continuar</span>}
+          <button className="btn primary" type="button" onClick={onNext} disabled={mode === "ipad" && !allSet}>{nextLabel}</button>
+        </span>
+      </div>
+      </>
       )}
     </div>
   );
