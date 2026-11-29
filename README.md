@@ -104,6 +104,8 @@ La portada (`src/app/page.tsx`, estilos en `src/app/landing.css`) sigue el esque
 
 **Psi**, el gato de Kwanta (`src/components/Gato.tsx`): vive en una caja, como el gato de Schrödinger, con un ojo celeste y uno ámbar, una onda en la frente y una placa Ψ. Tiene 14 poses y 12 expresiones. Se anima por partes (`src/components/psi.css`: parpadeo, cola, respiración, saludo, salto…) y respeta "reducir movimiento". `src/components/PsiLive.tsx` le agrega que siga el puntero con los ojos y salte al tocarlo.
 
+Además hay 10 ilustraciones de Psi en `public/psi/*.webp` (1024 px, fondo transparente): saluda, celebra, ipad, lee, cronometro, racha, ups, insiste, duerme y premium. Salieron de un generador de imágenes, se agrandaron ×4 con Real-ESRGAN (modelo para ilustraciones) y se les quitó el fondo con rembg (isnet-anime). Son quietas: para animaciones se usa el SVG.
+
 ```bash
 npm run mascota      # exporta cada pose (quieta y animada) y cada expresión a public/mascota/
 npm run psi-sheet -- plantilla.html salida.html   # arma una ficha del personaje desde una plantilla
