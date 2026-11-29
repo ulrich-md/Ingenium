@@ -7,6 +7,7 @@ import { IlloDiagnostic, IlloPlan, IlloTablet, IlloTimer, UNIT_ILLO } from "@/co
 import PsiPic from "@/components/PsiPic";
 import Reveal from "@/components/Reveal";
 import SiteFooter from "@/components/SiteFooter";
+import SkyHero from "@/components/SkyHero";
 import SprintSection from "@/components/SprintSection";
 import { Diffs } from "@/components/OfferParts";
 import { UNIT_NAME, UNITS } from "@/lib/scoring";
@@ -46,29 +47,8 @@ export default function Home() {
     <div className="ld">
       <Reveal />
 
-      {/* hero: Psi, one sentence, two buttons */}
-      <div className="ld-hero-band">
-      <section className="wrap ld-hero">
-        <div className="ld-hero-art">
-          <PsiPic pose="saluda" priority />
-          {/* stickers floating around Psi: the exam, its marks and the goal */}
-          <span className="stk stk-m1" aria-hidden="true">M1 ✓</span>
-          <span className="stk stk-n7" aria-hidden="true">n = 7</span>
-          <span className="stk stk-psi" aria-hidden="true">Ψ</span>
-          <span className="stk stk-f" aria-hidden="true">F = m a</span>
-          <svg className="stk stk-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q13.5 10.5 23 12Q13.5 13.5 12 23Q10.5 13.5 1 12Q10.5 10.5 12 1Z" /></svg>
-          <svg className="stk stk-wave" viewBox="0 0 60 16" aria-hidden="true"><path d="M3 8 q6.75 -10 13.5 0 t13.5 0 t13.5 0 t13.5 0" /></svg>
-        </div>
-        <div className="ld-hero-text">
-          <h1>Sube hasta el 7 en Física IB, hoja por hoja.</h1>
-          <div className="ld-hero-cta">
-            <Link className="btn primary lg" href="/diagnostico">Haz el diagnóstico gratis</Link>
-            <Link className="btn lg" href="/entrar">Ya tengo cuenta</Link>
-          </div>
-          <p className="ld-hero-note">En español · NM y NS · 15 minutos, sin crear cuenta</p>
-        </div>
-      </section>
-      </div>
+      {/* hero: a deep sky, a giant layered headline, Psi breaking through it */}
+      <SkyHero />
 
       {/* the five units, like a course strip */}
       <nav className="ld-strip" aria-label="Unidades de Física IB">
