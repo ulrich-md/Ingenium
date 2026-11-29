@@ -447,6 +447,12 @@
 .sky-login { margin: 0; font: 700 0.95rem var(--body); color: var(--ink); }
 .sky-login a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; color: var(--ink); font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .sky-login a:hover { text-decoration-color: #fff; }
+/* the product in numbers (real counts from the bank), in place of user numbers we do not have yet */
+.sky-facts { list-style: none; margin: 26px 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 430px;
+  border-top: 2px solid rgba(13, 27, 42, 0.18); }
+.sky-facts li { display: grid; gap: 4px; align-content: start; }
+.sky-facts b { font: 1000 1.9rem/1 var(--display); color: var(--ink); letter-spacing: -0.02em; }
+.sky-facts span { font: 800 0.8rem/1.3 var(--body); color: var(--ink); text-wrap: balance; }
 
 /* the art: the sheet behind and to the right, Psi in front of its lower-left corner */
 .sky-art { position: relative; z-index: 2; aspect-ratio: 1.08; }
@@ -515,6 +521,9 @@
   .sky-ctas { order: 5; justify-items: center; width: 100%; margin-top: 14px; gap: 8px; }
   .sky-btn { width: 100%; max-width: 420px; }
   .sky-login { margin-top: -4px; }
+  .sky-facts { order: 6; margin-top: 18px; padding-top: 14px; gap: 12px; width: 100%; max-width: 440px; text-align: center; }
+  .sky-facts b { font-size: 1.5rem; }
+  .sky-facts span { font-size: 0.74rem; }
   .sky-sheet { right: 2%; top: 2px; rotate: 4deg; }
   .sky-sheet .hsheet { zoom: 0.39; }
   .sky-sheet .hs-mark { font-size: 26px; }
@@ -524,7 +533,7 @@
   .sky-cloud.near { width: 26%; left: -8%; bottom: -12%; }
   .sky-cloud.f1 { width: 90px; left: 2%; top: 30%; }
   .sky-cloud.f2 { display: none; }
-  .sky-cloud.f3 { width: 120px; bottom: 90px; }
+  .sky-cloud.f3 { width: 110px; right: -8%; bottom: auto; top: 46%; }
 }
 /* tablets in portrait (the iPad is where Kwanta is used with the Pencil): a bigger stage */
 @media (min-width: 600px) and (max-width: 860px) {

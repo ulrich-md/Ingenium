@@ -57,6 +57,12 @@ export default function SkyHero() {
             <p className="sky-note">15 minutos · tu nota del 1 al 7 · sin crear cuenta</p>
             <p className="sky-login">¿Ya tienes cuenta? <Link href="/entrar">Entra</Link></p>
           </div>
+          {/* proof without users yet: the size of the product, counted from src/lib/bank (TOPICS) */}
+          <ul className="sky-facts" aria-label="Kwanta en números">
+            <li><b>149</b><span>tipos de ejercicio, con números nuevos cada vez</span></li>
+            <li><b>24</b><span>subtemas de las 5 unidades</span></li>
+            <li><b>12</b><span>semanas de plan, por lo que más te cuesta</span></li>
+          </ul>
         </div>
 
         {/* the product: the sheet marks itself; Psi waves from his box in front of it */}
